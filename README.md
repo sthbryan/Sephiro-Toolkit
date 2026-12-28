@@ -6,16 +6,16 @@
 
 Composable, themeable components for React and Preact. Bring your own app shell; Sephiro brings the details that make it feel finished.
 
-[![npm version](https://img.shields.io/npm/v/%40zovaris%2Fsephiro?logo=npm&logoColor=white)](https://www.npmjs.com/package/@zovaris/sephiro)
-[![monthly downloads](https://img.shields.io/npm/dm/%40zovaris%2Fsephiro?label=downloads%2Fmonth)](https://www.npmjs.com/package/@zovaris/sephiro)
-[![license](https://img.shields.io/npm/l/%40zovaris%2Fsephiro)](https://www.npmjs.com/package/@zovaris/sephiro?activeTab=license)
+[![npm version](https://img.shields.io/npm/v/%40sthlabs%2Fsephiro?logo=npm&logoColor=white)](https://www.npmjs.com/package/@sthlabs/sephiro)
+[![monthly downloads](https://img.shields.io/npm/dm/%40sthlabs%2Fsephiro?label=downloads%2Fmonth)](https://www.npmjs.com/package/@sthlabs/sephiro)
+[![license](https://img.shields.io/npm/l/%40sthlabs%2Fsephiro)](https://www.npmjs.com/package/@sthlabs/sephiro?activeTab=license)
 
 ![React](https://img.shields.io/badge/React-18%2B-61DAFB?logo=react&logoColor=20232A)
 ![Preact](https://img.shields.io/badge/Preact-compatible-673AB8?logo=preact&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 
-[Website](https://sephiro.justcallmebryan.com) · [npm package](https://www.npmjs.com/package/@zovaris/sephiro) · [Zovaris](https://github.com/Zovaris)
+[Website](https://sephiro.justcallmebryan.com) · [npm package](https://www.npmjs.com/package/@sthlabs/sephiro) · [sthbryan](https://github.com/sthbryan)
 
 </div>
 
@@ -35,10 +35,10 @@ Sephiro is a UI toolkit for product interfaces, especially desktop apps built wi
 
 ```bash
 # Bun
-bun add @zovaris/sephiro
+bun add @sthlabs/sephiro
 
 # npm
-npm install @zovaris/sephiro
+npm install @sthlabs/sephiro
 ```
 
 ## Quick start
@@ -46,8 +46,8 @@ npm install @zovaris/sephiro
 Import the components you need and the complete compiled stylesheet:
 
 ```tsx
-import { Button } from "@zovaris/sephiro";
-import "@zovaris/sephiro/styles.css";
+import { Button } from "@sthlabs/sephiro";
+import "@sthlabs/sephiro/styles.css";
 
 export function CreateProjectButton() {
   return (
@@ -65,8 +65,8 @@ The stylesheet is already compiled. You do not need to add Sephiro to Tailwind's
 Import the theme tokens and component styles separately when you want to control the CSS boundary yourself:
 
 ```tsx
-import "@zovaris/sephiro/themes.css";
-import "@zovaris/sephiro/components.css";
+import "@sthlabs/sephiro/themes.css";
+import "@sthlabs/sephiro/components.css";
 ```
 
 Use only `components.css` if your app provides its own `--sph-*` tokens.
@@ -85,7 +85,7 @@ Presets: `default`, `dark`, `light`, `asterism`, `fizza`, and `pulso`. Multiple 
 
 ## What's inside
 
-Buttons and form controls, menus and command surfaces, dialogs and popovers, tabs and toolbars, tables, notifications, layout primitives, and more. Import components directly from `@zovaris/sephiro` and let TypeScript guide their props.
+Buttons and form controls, menus and command surfaces, dialogs and popovers, tabs and toolbars, tables, notifications, layout primitives, and more. Import components directly from `@sthlabs/sephiro` and let TypeScript guide their props.
 
 ## License
 
@@ -94,8 +94,8 @@ The current Sephiro codebase and future npm releases use the [PolyForm Perimeter
 ## Links
 
 - [Website](https://sephiro.justcallmebryan.com)
-- [Package on npm](https://www.npmjs.com/package/@zovaris/sephiro)
-- [Package contents and versions](https://unpkg.com/browse/@zovaris/sephiro/)
-- [Zovaris on GitHub](https://github.com/Zovaris)
+- [Package on npm](https://www.npmjs.com/package/@sthlabs/sephiro)
+- [Package contents and versions](https://unpkg.com/browse/@sthlabs/sephiro/)
+- [sthbryan on GitHub](https://github.com/sthbryan)
 
 This repository is the public product guide. The distributable package is published on npm; its package page lists the files and license.
