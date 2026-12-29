@@ -141,11 +141,14 @@ imports, and load `styles.css`, or `themes.css` and one file for each component:
 `components.css` and the function `agentOrgLayout` are not there any more.
 Preact has to be version 11.
 
-## License
+## Free, and not open source
 
-[PolyForm Perimeter 1.0.0](./LICENSE). You can use Sephiro in your products, also
-the ones you sell. You cannot use it to offer a product that competes with Sephiro.
-See [NOTICE](./NOTICE) for the notice to keep. Versions already on npm keep the
-license they came with.
+Sephiro costs nothing, also in the products you sell. Its source is private: this
+repository is its public home, with the guide, the
+[releases](https://github.com/sthbryan/Sephiro-Toolkit/releases) and the
+[issues](https://github.com/sthbryan/Sephiro-Toolkit/issues). If something is broken
+or missing, open one here.
 
-This repository is the public guide of the product. The packages are on npm.
+The license is [PolyForm Perimeter 1.0.0](./LICENSE). The one thing it does not allow
+is to use Sephiro in a product that competes with it. Keep the [NOTICE](./NOTICE) with
+your copy. Versions already on npm keep the license they came with.
