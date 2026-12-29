@@ -1,101 +1,151 @@
-<div align="center">
+<h1 align="center">Sephiro</h1>
 
-# Sephiro
+<p align="center">
+  <strong>264 accessible components, the same in seven frameworks.</strong><br />
+  React · Preact · Vue · Svelte · Solid · Angular · plain JavaScript
+</p>
 
-### A considered set of UI primitives for desktop apps.
+<p align="center">
+  <a href="https://sephiro.justcallmebryan.com">Site</a>
+  ·
+  <a href="https://sephiro.justcallmebryan.com/components">Components</a>
+  ·
+  <a href="https://sephiro.justcallmebryan.com/themes">Themes</a>
+  ·
+  <a href="https://sephiro.justcallmebryan.com/llms.txt">llms.txt</a>
+</p>
 
-Composable, themeable components for React and Preact. Bring your own app shell; Sephiro brings the details that make it feel finished.
+<p align="center">
+  <img src=".github/images/sephiro.png" alt="The Sephiro site: Build UI your way" width="800" />
+</p>
 
-[![npm version](https://img.shields.io/npm/v/%40sthlabs%2Fsephiro?logo=npm&logoColor=white)](https://www.npmjs.com/package/@sthlabs/sephiro)
-[![monthly downloads](https://img.shields.io/npm/dm/%40sthlabs%2Fsephiro?label=downloads%2Fmonth)](https://www.npmjs.com/package/@sthlabs/sephiro)
-[![license](https://img.shields.io/npm/l/%40sthlabs%2Fsephiro)](https://www.npmjs.com/package/@sthlabs/sephiro?activeTab=license)
+## What it is
 
-![React](https://img.shields.io/badge/React-18%2B-61DAFB?logo=react&logoColor=20232A)
-![Preact](https://img.shields.io/badge/Preact-compatible-673AB8?logo=preact&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
+- **One library, not seven ports.** Each component is written once, in plain
+  JavaScript. A package for each framework gives it props, events and slots the way
+  that framework does it. A fix reaches all of them.
+- **Your app stays as it is.** No CSS reset and no global styles. Every class starts
+  with `sph-`, so it can enter an app that already exists, one component at a time.
+- **You only ship what you import.** Every component has its own path, with its own
+  types and its own stylesheet.
+- **Themes are attributes.** `data-sephiro-theme` on any element changes all that is
+  inside of it. Twelve themes in light and dark, and yours is a block of CSS.
+- **Keyboard, focus and screen readers are part of each component**, with its rules
+  written on its page. Reduced motion is respected everywhere.
 
-[Website](https://sephiro.justcallmebryan.com) · [npm package](https://www.npmjs.com/package/@sthlabs/sephiro) · [sthbryan](https://github.com/sthbryan)
+## Packages
 
-</div>
-
----
-
-Sephiro is a UI toolkit for product interfaces, especially desktop apps built with Tauri or Electron. It gives you reusable controls and patterns without imposing a page framework, a global reset, or a single visual identity.
-
-## Why Sephiro
-
-- **Fits into your app.** Component styles are namespaced and the stylesheet does not apply a global reset.
-- **Theme at the boundary.** Apply a preset to an ancestor with `data-sephiro-theme`; separate areas of an app can use different themes.
-- **Choose your CSS contract.** Import the complete stylesheet, or import theme tokens and component rules separately.
-- **Use your framework.** Build with React 18+ or use Preact through its React compatibility layer.
-- **Keep your own identity.** Semantic `--sph-*` tokens make it possible to tune the toolkit without rewriting each component.
-
-## Install
+| Your app   | Package                    | Needs      |
+| ---------- | -------------------------- | ---------- |
+| React      | `@sthlabs/sephiro-react`   | React 18+  |
+| Preact     | `@sthlabs/sephiro-preact`  | Preact 11  |
+| Vue        | `@sthlabs/sephiro-vue`     | Vue 3.5+   |
+| Svelte     | `@sthlabs/sephiro-svelte`  | Svelte 5   |
+| Solid      | `@sthlabs/sephiro-solid`   | Solid 2    |
+| Angular    | `@sthlabs/sephiro-angular` | Angular 22 |
+| JavaScript | `@sthlabs/sephiro-core`    | Nothing    |
 
 ```bash
-# Bun
-bun add @sthlabs/sephiro
-
-# npm
-npm install @sthlabs/sephiro
+bun add @sthlabs/sephiro-react
 ```
 
-## Quick start
+Working with an agent? Give it this:
 
-Import the components you need and the complete compiled stylesheet:
+```text
+Set up Sephiro in this project. Read https://sephiro.justcallmebryan.com/install.md and follow it.
+```
+
+## Use it
+
+Load the styles once, where the app starts, and import what you draw:
 
 ```tsx
-import { Button } from "@sthlabs/sephiro";
-import "@sthlabs/sephiro/styles.css";
+import "@sthlabs/sephiro-react/styles.css";
+import { useState } from "react";
+import { Calendar } from "@sthlabs/sephiro-react/calendar";
 
-export function CreateProjectButton() {
+export function LaunchDate() {
+  const [date, setDate] = useState("2026-09-22");
   return (
-    <div data-sephiro-theme="light">
-      <Button variant="primary">Create project</Button>
-    </div>
+    <Calendar ariaLabel="Launch date" value={date} onValueChange={setDate} />
   );
 }
 ```
 
-The stylesheet is already compiled. You do not need to add Sephiro to Tailwind's source scan.
+The same component, written the way of each framework:
 
-### Tailwind CSS 4
-
-Import the theme tokens and component styles separately when you want to control the CSS boundary yourself:
-
-```tsx
-import "@sthlabs/sephiro/themes.css";
-import "@sthlabs/sephiro/components.css";
+```vue
+<Calendar ariaLabel="Launch date" v-model="date" />
 ```
 
-Use only `components.css` if your app provides its own `--sph-*` tokens.
-
-## Themes
-
-Set `data-sephiro-theme` on any ancestor to scope a preset to that part of the UI:
-
-```tsx
-<main data-sephiro-theme="asterism">
-  <Button variant="primary">Open workspace</Button>
-</main>
+```svelte
+<Calendar ariaLabel="Launch date" bind:value={date} />
 ```
 
-Presets: `default`, `dark`, `light`, `asterism`, `fizza`, and `pulso`. Multiple presets can coexist in the same app.
+```html
+<!-- Angular -->
+<sph-calendar ariaLabel="Launch date" [(value)]="date" />
+```
 
-## What's inside
+```ts
+// Plain JavaScript
+mount(Calendar, { ariaLabel: "Launch date", value: date }, { parent: root });
+```
 
-Buttons and form controls, menus and command surfaces, dialogs and popovers, tabs and toolbars, tables, notifications, layout primitives, and more. Import components directly from `@sthlabs/sephiro` and let TypeScript guide their props.
+Every [component page](https://sephiro.justcallmebryan.com/components) has an example for
+each framework, the props and the keyboard.
+
+### Load less CSS
+
+`styles.css` has every component. To load only yours, take a theme and one file for
+each component, around 1 or 2 kB with gzip:
+
+```css
+@import "@sthlabs/sephiro-react/css/theme-dark.css";
+@import "@sthlabs/sephiro-react/css/button.css";
+@import "@sthlabs/sephiro-react/css/calendar.css";
+```
+
+Do this in Angular: with all the styles, a new project goes over the 1 MB its
+build allows.
+
+### Themes
+
+```html
+<main data-sephiro-theme="rose-pine" data-theme="light">…</main>
+```
+
+`data-theme` is `light` or `dark`. To make a theme of your own, edit
+one on the [site](https://sephiro.justcallmebryan.com/themes) and copy its CSS.
+
+## Size
+
+What one component adds to an app, in kB with gzip and without the framework.
+"Six together" are the six of the table in one app.
+
+|            | Button | Input | Dialog | Select | Table | Calendar | Six together |
+| ---------- | -----: | ----: | -----: | -----: | ----: | -------: | -----------: |
+| React      |    3.5 |   3.5 |    7.0 |    7.7 |   7.3 |      5.9 |         16.4 |
+| Preact     |    4.4 |   4.5 |    7.9 |    8.6 |   8.2 |      6.8 |         17.2 |
+| Vue        |    4.4 |   4.5 |    7.9 |    8.6 |   8.3 |      6.8 |         17.4 |
+| Svelte     |    5.2 |   5.3 |    8.7 |    9.4 |   9.1 |      7.6 |         18.2 |
+| JavaScript |    5.8 |   6.0 |    9.5 |   10.2 |   9.8 |      8.4 |         18.9 |
+| Solid      |    8.0 |   8.1 |   11.5 |   12.3 |  12.0 |     10.5 |         21.0 |
+| Angular    |    9.2 |   9.5 |   13.1 |   13.8 |  13.7 |     12.2 |         24.0 |
+
+## Coming from the earlier package
+
+`@sthlabs/sephiro` and `@zovaris/sephiro`, for React and Preact, are now
+`@sthlabs/sephiro-react` and `@sthlabs/sephiro-preact`. Change the name in your
+imports, and load `styles.css`, or `themes.css` and one file for each component:
+`components.css` and the function `agentOrgLayout` are not there any more.
+Preact has to be version 11.
 
 ## License
 
-The current Sephiro codebase and future npm releases use the [PolyForm Perimeter License 1.0.0](./LICENSE), a source-available license that restricts using Sephiro to provide a competing product. It permits using the package in products that do not compete with Sephiro. See [NOTICE](./NOTICE) for the required copyright notice. Previously published npm versions remain under the license included with each release.
+[PolyForm Perimeter 1.0.0](./LICENSE). You can use Sephiro in your products, also
+the ones you sell. You cannot use it to offer a product that competes with Sephiro.
+See [NOTICE](./NOTICE) for the notice to keep. Versions already on npm keep the
+license they came with.
 
-## Links
-
-- [Website](https://sephiro.justcallmebryan.com)
-- [Package on npm](https://www.npmjs.com/package/@sthlabs/sephiro)
-- [Package contents and versions](https://unpkg.com/browse/@sthlabs/sephiro/)
-- [sthbryan on GitHub](https://github.com/sthbryan)
-
-This repository is the public product guide. The distributable package is published on npm; its package page lists the files and license.
+This repository is the public guide of the product. The packages are on npm.
